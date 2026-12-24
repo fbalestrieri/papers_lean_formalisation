@@ -1,0 +1,38 @@
+name = "transfer_to_sym_and_weil"
+version = "0.1.0"
+defaultTargets = ["Transfer"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "Nyll"
+srcDir = "Vendor/arithmetic"
+globs = ["Nyll.+"]
+
+[[lean_lib]]
+name = "Hironaka"
+srcDir = "Vendor/resolution"
+globs = ["Hironaka.+"]
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "ConjectureEGeometry"
+srcDir = "Formalisations"
+globs = ["ConjectureEGeometry.+"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "ConjectureE"
+srcDir = "Formalisations"
+globs = ["ConjectureE.+"]
+
+[[lean_lib]]
+name = "Transfer"
+srcDir = "Formalisations"
